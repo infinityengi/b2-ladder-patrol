@@ -73,6 +73,6 @@ travel at least 15 m, map at least 80% and avoid veto stalls longer than 10 s.
 | Archived 96-frame detection baseline | 4/4 matches and 8 unmatched pins. One match came from a room-scale background cluster. |
 | Updated detection on the same frames | **Experimental:** 3/4 matches, 1 unmatched pin, 0.087 m mean error for matched pins. GT-003 missed. CPU SAM 2 fallback scored 2/4 and was not adopted. |
 
-The patrol stills are from `patrol_20261129_051438`, not one of the two
+The patrol stills are from `patrol_20261129_051438`, one of the four
 [published recordings](real-data.md). See [reconstruction](real-to-sim.md),
 [architecture](architecture.md) and [attribution](../NOTICE).

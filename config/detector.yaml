@@ -1,0 +1,34 @@
+# Ladder detector operating points for the OWLv2 adapter (lp_perception.owlv2).
+# Values follow the learned-detector profiles used for the recorded-bag and simulation runs.
+# Scores are the maximum sigmoid over the queries; boxes below `threshold` are dropped.
+default_profile: real-recording
+profiles:
+  real-recording:
+    threshold: 0.3
+    queries:
+      - a ladder
+      - a stepladder
+      - a lying ladder
+      - a step ladder
+      - an aluminium ladder
+      - a ladder lying on the floor
+      - a folded ladder
+    nms_iou: 0.5
+    top_k: 5
+  isaac-sim:
+    threshold: 0.4
+    queries:
+      - a ladder
+      - a stepladder
+      - an A-frame ladder
+      - an extension ladder
+      - a leaning ladder
+    nms_iou: 0.45
+    top_k: 5
+  synthetic-scene:
+    threshold: 0.74
+    queries:
+      - a ladder
+      - a stepladder
+    nms_iou: 0.5
+    top_k: 1

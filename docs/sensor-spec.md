@@ -5,7 +5,7 @@ Every number has `value`, `provenance` (measured / cad / estimated / unverified)
 TF publishers: [frames](../config/frames.yaml) (one authority per transform).
 
 The reference recording was `ladderWithSticker` (18.36 s), not one of the
-[two public bags](real-data.md). Paths in the YAML `source` fields identify
+[four public bags](real-data.md). Paths in the YAML `source` fields identify
 historical calibration inputs, not files needed to run the CPU examples.
 
 | Item | Value | Provenance |

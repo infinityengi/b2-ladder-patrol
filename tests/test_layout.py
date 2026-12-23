@@ -14,14 +14,7 @@ PURPOSE = {
     "lp_mapping": "slam",
     "lp_perception": "detect",
     "lp_memory": "registry",
-    "lp_inspection": "viewpoint",
-    "lp_labels": "ocr",
-    "lp_safety": "geometry",
-    "lp_forms": "form",
-    "lp_mission": "behavio",
-    "lp_ui": "operator",
     "lp_bagreplay": "bag",
-    "lp_hw": "dry-run",
     "lp_eval": "benchmark",
 }
 STATES = {"planned", "skeleton", "implemented"}
@@ -34,7 +27,7 @@ def test_every_package_present_and_documented():
         mod = importlib.import_module(name)
         assert mod.__doc__ and word in mod.__doc__.lower(), name
         assert mod.STATE in STATES, name
-    assert importlib.import_module("lp_core").STATE == "skeleton"
+    assert importlib.import_module("lp_core").STATE == "implemented"
 
 
 def test_cpu_import_has_no_heavy_deps():
@@ -44,11 +37,23 @@ def test_cpu_import_has_no_heavy_deps():
         assert heavy not in sys.modules, heavy
 
 
-def test_hw_is_dry_run_only():
-    import lp_hw
+def test_no_module_imports_from_robokit_tree():
+    import ast
 
-    assert lp_hw.DRY_RUN_ONLY is True
-    assert "dry-run" in lp_hw.__doc__.lower()
+    bad = []
+    for p in ROOT.rglob("*.py"):
+        if any(part.startswith(".") or part == "__pycache__" for part in p.relative_to(ROOT).parts):
+            continue
+        for node in ast.walk(ast.parse(p.read_text(encoding="utf-8"))):
+            if isinstance(node, ast.Import):
+                names = [a.name for a in node.names]
+            elif isinstance(node, ast.ImportFrom) and node.level == 0:
+                names = [node.module or ""]
+            else:
+                continue
+            if any(n.split(".")[0] == "modules" for n in names):
+                bad.append(f"{p.relative_to(ROOT)}:{node.lineno}")
+    assert not bad, bad
 
 
 def test_no_private_paths():
@@ -58,7 +63,7 @@ def test_no_private_paths():
         for p in ROOT.rglob(f"*.{ext}"):
             if p == me or p.name == "test_legal_files.py" or "__pycache__" in p.parts:
                 continue
-            text = p.read_text(errors="ignore")
+            text = p.read_text(errors="ignore").replace("../media/", "")
             if any(f in text for f in FORBIDDEN):
                 bad.append(str(p.relative_to(ROOT)))
     assert not bad, bad

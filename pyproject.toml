@@ -14,7 +14,9 @@ license-files = ["LICENSE", "NOTICE", "DATA_RIGHTS.md"]
 dependencies = ["pyyaml", "numpy"]
 
 [project.optional-dependencies]
-dev = ["pytest", "ruff", "Pillow"]
+bags = ["rosbags", "zstandard", "Pillow"]
+detect = ["torch", "transformers>=4.57,<5", "Pillow"]
+dev = ["pytest", "ruff", "Pillow", "rosbags", "zstandard"]
 
 [tool.setuptools.packages.find]
 include = ["lp_*"]

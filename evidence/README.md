@@ -10,7 +10,7 @@ Run `make verify` from the repository root. No network or model is used.
 | [ladder-001.json](ladder-001.json) | Three detector samples associated with one registry tag. |
 | [cpu-navigation.json](cpu-navigation.json) | Modeled baseline and updated rehearsal. `make demo` runs the updated planner. |
 | [public-boxes.json](public-boxes.json) | `bag`, `offset_ns` relative to bag start, and `truth`, `baseline`, `option_a` arrays of `[left, top, right, bottom]` pixel boxes. `truth` is the [model-assisted CVAT review](../docs/real-data.md), not blind ground truth. No images. |
-| [real-detection.json](real-detection.json) | Pinned dataset revision, measured public subset counts and report-only three-recording totals. |
+| [real-detection.json](real-detection.json) | Pinned dataset revision and the counts for each of the three reviewed recordings (150 frames). |
 | [recordings.json](recordings.json) | Separate snapshot replay without verified poses. |
 
 The [verifier](../scripts/verify_evidence.py) recomputes spatial matches, tag

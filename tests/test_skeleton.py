@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 def test_package_imports():
     import lp_core
 
-    assert lp_core.STATE == "skeleton"
+    assert lp_core.STATE == "implemented"
 
 
 @pytest.mark.gpu

@@ -54,8 +54,9 @@ Precision was not a pass criterion. [Full thresholds and exits](submission/b5-re
 
 | Available here | External or historical |
 |---|---|
+| [Bag reader and OWLv2 adapter](real-data.md#run-the-detector-on-a-recording) for recorded images | Recordings and model weights are downloaded separately. |
 | Procedural scenes, sensor contracts, CPU navigation, XY and box scoring | The measured Isaac run needed external robot assets, the walking policy, detector service, isolated ROS graph and simulator runtime. |
-| `python -m lp_eval.replay --help` describes the saved-snapshot interface | This expects `snap_*.npz`, prior results and a reference. It is not a raw ROS bag reader. Those snapshots are not required by `make verify`. |
+| `python -m lp_eval.replay --help` describes the saved-snapshot interface | This expects `snap_*.npz`, prior results and a reference. It is not a raw ROS bag reader; `lp_bagreplay` is. Those snapshots are not required by `make verify`. |
 | Numerical observations, result JSON, clips and [reconstruction study](real-to-sim.md) | Original imagery, full meshes, SLAM and reconstruction toolchains are not installed with this package. |
 
 The original Isaac series used source revision
@@ -63,7 +64,7 @@ The original Isaac series used source revision
 `8b8234f2bff5627f6ea7665f5e4ecd8a8804317b` with the same planner and
 observer. The [archive](submission/b5-results-20261222.md) uses historical
 source identifiers, not hashes in this independent repository. This release
-adds standalone path fixes, verification, stricter identity scoring and presentation.
+adds the bag reader, detector adapter, standalone path fixes, verification, stricter identity scoring and presentation.
 
 `config/sim.yaml` describes the integration. `LP_ROOT` overrides the source
 root, `LP_B2_DIR` the external robot data directory and `RK_TWIN_MESH` the

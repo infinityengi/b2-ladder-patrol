@@ -98,13 +98,14 @@
     <div class="comparison">
       <article>
         <h3>What changed after reviewing the boxes?</h3>
-        <p>On 79 frames from two public recordings, OWLv2 Option A matched 135 reviewed boxes and left 42 predictions unmatched. The review started from Option A proposals. These numbers measure agreement with the edited labels, not independent detector accuracy or map locations.</p>
+        <a href="media/real-detections.jpg"><img loading="lazy" src="media/real-detections.jpg" alt="One frame from each of three robot recordings. Orange boxes surround standing and lying ladders; some boxes overlap on one stepladder."></a>
+        <p>On 150 frames from three public recordings, OWLv2 Option A matched 254 of 271 reviewed boxes and left 60 predictions unmatched; 56 of those lie almost entirely inside a ladder that was already reviewed. The review started from Option A proposals. These numbers measure agreement with the edited labels, not independent detector accuracy or map locations.</p>
         <table>
           <caption>One-to-one box matching at IoU ≥ 0.50</caption>
           <thead><tr><th scope="col">Profile</th><th scope="col">Matched</th><th scope="col">Recall</th><th scope="col">Precision</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Baseline</th><td>15/146</td><td>10.27%</td><td>100%</td></tr>
-            <tr><th scope="row">Option A</th><td>135/146</td><td>92.47%</td><td>76.27%</td></tr>
+            <tr><th scope="row">Baseline</th><td>25/271</td><td>9.23%</td><td>100%</td></tr>
+            <tr><th scope="row">Option A</th><td>254/271</td><td>93.73%</td><td>80.89%</td></tr>
           </tbody>
         </table>
         <p class="links"><a href="https://huggingface.co/datasets/infinity12443/b2-ladder-patrol-rosbags">Public ROS bags</a><a href="docs/real-data.md">Study design</a><a href="evidence/real-detection.json">Counts</a></p>

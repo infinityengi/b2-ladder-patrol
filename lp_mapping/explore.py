@@ -1698,7 +1698,7 @@ def main(argv=None) -> int:
             self.revisit_unconfirmed = []
             self.revisit_started = False
             if args.detector_socket:
-                from modules.perception.ladder_remote import RemoteDetector
+                from lp_perception.detector_socket import RemoteDetector
 
                 detector = RemoteDetector(
                     args.detector_socket,

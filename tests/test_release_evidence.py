@@ -17,6 +17,16 @@ def test_release_reproduces_all_pin_and_box_counts():
     assert [i for i, s in enumerate(rows) if s.reid_gate] == [1]
 
 
+def test_every_reviewed_frame_is_rescored(capsys):
+    from scripts.verify_evidence import verify
+
+    verify(EVIDENCE)
+    out = capsys.readouterr().out
+    assert "150 reviewed frames from 3 recordings" in out
+    assert "baseline: 25/271 boxes matched, 25/25 predictions correct" in out
+    assert "option_a: 254/271 boxes matched, 254/314 predictions correct" in out
+
+
 def test_changed_snapshot_cannot_silently_reuse_a_score(tmp_path):
     from scripts.verify_evidence import verify
 

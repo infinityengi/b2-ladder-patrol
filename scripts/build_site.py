@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = {
     "docs/patrol.svg", "docs/site.css",
-    "media/room4.jpg", "media/ladder-001.png",
+    "media/room4.jpg", "media/ladder-001.png", "media/real-detections.jpg",
     "docs/bag01-heightfield.png", "docs/bag01-trajectories.png",
     "media/B2-room4.mp4", "media/B2-walkthrough.mp4", "media/B2-short.mp4",
     "evidence/seed1-scores.json", "evidence/room-trials.json",

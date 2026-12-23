@@ -34,22 +34,34 @@ def box_hits(predictions, truth, threshold=0.5):
     return len(matched)
 
 
+def _count_boxes(frames):
+    counts = {"frames": len(frames), "annotated": sum(len(f["truth"]) for f in frames)}
+    for profile in ("baseline", "option_a"):
+        counts[profile] = {
+            "matched": sum(box_hits(f[profile], f["truth"]) for f in frames),
+            "predicted": sum(len(f[profile]) for f in frames),
+        }
+    return counts
+
+
 def _check_boxes(root):
     frames = json.loads((root / "public-boxes.json").read_text())
     report = json.loads((root / "real-detection.json").read_text())
-    expected = report["public_subset"]
     keys = {(frame["bag"], frame["offset_ns"]) for frame in frames}
-    if len(keys) != len(frames) or Counter(f["bag"] for f in frames) != expected["frames"]:
+    selection = {bag: row["frames"] for bag, row in report["recordings"].items()}
+    if len(keys) != len(frames) or Counter(f["bag"] for f in frames) != selection:
         raise ValueError("Unexpected public frame selection")
-    annotated = sum(len(f["truth"]) for f in frames)
-    if annotated != expected["annotated"] or report["iou_threshold"] != 0.5:
-        raise ValueError("Changed annotation count or matching threshold")
+    if report["iou_threshold"] != 0.5:
+        raise ValueError("Changed matching threshold")
+    for bag, expected in [*report["recordings"].items(), ("total", report["total"])]:
+        if _count_boxes([f for f in frames if bag in (f["bag"], "total")]) != expected:
+            raise ValueError(f"Public box counts differ for {bag}")
+    total = report["total"]
+    print(f"{len(frames)} reviewed frames from {len(selection)} recordings")
     for profile in ("baseline", "option_a"):
-        hits = sum(box_hits(f[profile], f["truth"]) for f in frames)
-        predicted = sum(len(f[profile]) for f in frames)
-        if expected[profile] != {"matched": hits, "predicted": predicted}:
-            raise ValueError(f"Public box counts differ for {profile}")
-        print(f"{profile}: {hits}/{annotated} boxes matched, {hits}/{predicted} predictions correct")
+        hits, predicted = total[profile]["matched"], total[profile]["predicted"]
+        print(f"{profile}: {hits}/{total['annotated']} boxes matched, "
+              f"{hits}/{predicted} predictions correct")
 
 
 def _check_outcome(trial, motion, scores):
