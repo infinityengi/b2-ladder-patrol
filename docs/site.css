@@ -1,0 +1,95 @@
+:root {
+  --ink: #0e2738;
+  --accent: #006665;
+  --mint: #73e0cb;
+  --mist: #edf5f5;
+  --rule: #c6d9df;
+  --quiet: #405b6c;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 1.1rem/1.56 "Avenir Next", "Segoe UI", "DejaVu Sans", sans-serif;
+}
+h1, h2, h3 { margin: 0; line-height: 1.07; letter-spacing: -.042em; text-wrap: balance; }
+h1 { font-size: clamp(3.6rem, 6.8vw, 6.6rem); line-height: .98; }
+h2 { font-size: clamp(2.1rem, 3.3vw, 3.3rem); }
+h3 { font-size: clamp(1.45rem, 2.1vw, 2rem); margin-bottom: 1.25rem; }
+p { max-width: 67ch; }
+a { color: var(--accent); text-decoration-thickness: .08em; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .15em; }
+:focus-visible { outline: 3px solid #ed8823; outline-offset: 4px; }
+.skip { position: absolute; left: 1rem; top: -8rem; padding: 1rem; background: white; }
+.skip:focus { top: .75rem; }
+.wrap, nav { width: min(90%, 78rem); margin-inline: auto; }
+nav, nav div, .byline, .links, .seek:not([hidden]), footer {
+  display: flex;
+  align-items: center;
+  gap: .75rem 1.25rem;
+  flex-wrap: wrap;
+}
+nav, footer { justify-content: space-between; padding-block: 1.4rem; }
+header, .intro, pre { background: var(--ink); color: white; }
+nav { border-bottom: 1px solid #376071; font-size: 1rem; }
+nav a { color: white; text-decoration: none; }
+nav a:hover { color: var(--mint); }
+.byline { gap: .6rem; font-weight: 700; }
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(1.75rem, 5vw, 5rem);
+}
+section.wrap, .intro .wrap { padding-block: clamp(2.6rem, 5vw, 5rem); }
+.intro p:not(.lead) { color: #c9dce4; }
+.intro a { color: var(--mint); }
+.lead { font-size: clamp(1.3rem, 2vw, 1.8rem); line-height: 1.3; letter-spacing: -.025em; }
+.links { font-size: .96rem; font-weight: 600; }
+figure, pre, p:last-child { margin: 0; }
+table + p:last-child, pre + p:last-child { margin-top: 1rem; }
+img, video { display: block; width: 100%; }
+video { aspect-ratio: 16/9; border: 1px solid #416071; background: #0e2738; }
+figcaption, .note, footer { font-size: .96rem; color: var(--quiet); }
+figcaption { margin-top: .8rem; }
+.intro figcaption { color: #c3d7df; }
+.seek:not([hidden]) { margin-top: 1rem; gap: .45rem; font-size: .92rem; }
+.seek span { margin-right: .4rem; }
+button {
+  font: inherit; cursor: pointer; padding: .52rem .7rem;
+  border: 1px solid #568691; color: var(--mint); background: transparent; border-radius: .3rem;
+}
+button:hover, button:focus-visible { background: var(--mint); color: var(--ink); }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; text-align: left; }
+caption { text-align: left; color: var(--quiet); padding-bottom: .6rem; font-size: .95rem; }
+td, th { padding: .67rem .5rem; border-bottom: 1px solid var(--rule); }
+td:nth-child(2), td:nth-child(3) { white-space: nowrap; }
+.pass { background: #d4f4e8; font-weight: 700; color: #055449; }
+.tint { background: var(--mist); }
+section + section { border-top: 1px solid var(--rule); }
+.comparison { display: grid; grid-template-columns: 1fr 1fr; margin-top: 2rem; gap: 6%; }
+article { min-width: 0; }
+pre { overflow: auto; padding: 1.35rem; font-size: 1rem; line-height: 1.7; color: var(--mint); }
+@media (max-width: 65rem) {
+  body { font-size: 1rem; }
+  .comparison { gap: 2.3rem; }
+  table { font-size: .9rem; }
+  .split { gap: 2rem; }
+}
+@media (max-width: 53rem) {
+  .split, .comparison { grid-template-columns: minmax(0, 1fr); }
+  .wrap, nav { width: min(91%, 43rem); }
+  nav { padding-block: 1rem; }
+  nav div { gap: .9rem; }
+  h1 { font-size: clamp(2.85rem, 10vw, 4.4rem); }
+  .lead { margin-block: 1rem; }
+  .seek span { width: 100%; }
+  button { flex: auto; }
+}
+@media (max-width: 32rem) {
+  nav div { width: 100%; font-size: .86rem; justify-content: space-between; gap: .3rem; }
+  td, th { padding: .65rem .15rem; }
+  table { font-size: clamp(.75rem, 3.5vw, .9rem); }
+  pre { font-size: .85rem; padding: .85rem .55rem; }
+  .seek button { font-size: .82rem; padding-inline: .35rem; }
+}

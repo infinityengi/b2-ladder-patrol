@@ -1,0 +1,105 @@
+{
+  "source_revision": "244cb7b7cf7b9321a6932fee49d7e34265cd67cb",
+  "trials": [
+    {
+      "world": "room-4",
+      "seed": 0,
+      "coverage_pct": 60.35,
+      "camera_view_coverage_pct": 66.92913385826772,
+      "path_length_m": 9.155,
+      "collisions": 0,
+      "fell": false,
+      "detector_calls": 58,
+      "loop_stop_reason": "frontier_non_success",
+      "gate_failures": [
+        "exploration ended without reaching deadline: frontier_non_success",
+        "terminal frontier non-success: sensor_recovery_unavailable",
+        "path_length_m 9.155 < 15.0",
+        "coverage_pct 60.35 < 80.0",
+        "recall 0.75 < 0.95",
+        "a ground-truth ladder mapped to zero or multiple registry tags",
+        "ground-truth ladders without a distinct viewpoint revisit: GT-002, GT-003, GT-004"
+      ],
+      "exit": 1,
+      "run": "room0-20261222T021548Z-2820465"
+    },
+    {
+      "world": "room-4",
+      "seed": 1,
+      "coverage_pct": 94.14,
+      "camera_view_coverage_pct": 56.82074408117249,
+      "path_length_m": 24.942,
+      "collisions": 0,
+      "fell": false,
+      "detector_calls": 198,
+      "loop_stop_reason": "deadline",
+      "gate_failures": [],
+      "exit": 0,
+      "run": "room1-20261222T020435Z-2815118"
+    },
+    {
+      "world": "room-4",
+      "seed": 2,
+      "coverage_pct": 79.5,
+      "camera_view_coverage_pct": 59.874608150470216,
+      "path_length_m": 24.96,
+      "collisions": 0,
+      "fell": false,
+      "detector_calls": 99,
+      "loop_stop_reason": "frontier_non_success",
+      "gate_failures": [
+        "exploration ended without reaching deadline: frontier_non_success",
+        "terminal frontier non-success: sensor_recovery_unavailable",
+        "coverage_pct 79.5 < 80.0",
+        "recall 0.75 < 0.95",
+        "a ground-truth ladder mapped to zero or multiple registry tags",
+        "ground-truth ladders without a distinct viewpoint revisit: GT-002, GT-004"
+      ],
+      "exit": 1,
+      "run": "room2-20261222T021959Z-2823725"
+    },
+    {
+      "world": "room-4",
+      "seed": 3,
+      "coverage_pct": 42.51,
+      "camera_view_coverage_pct": 50.24630541871921,
+      "path_length_m": 4.894,
+      "collisions": 0,
+      "fell": false,
+      "detector_calls": 37,
+      "loop_stop_reason": "frontier_non_success",
+      "gate_failures": [
+        "exploration ended without reaching deadline: frontier_non_success",
+        "terminal frontier non-success: gt_guard",
+        "path_length_m 4.894 < 15.0",
+        "coverage_pct 42.51 < 80.0",
+        "recall 0.75 < 0.95",
+        "a ground-truth ladder mapped to zero or multiple registry tags",
+        "ground-truth ladders without a distinct viewpoint revisit: GT-002, GT-003, GT-004"
+      ],
+      "exit": 1,
+      "run": "room3-20261222T022613Z-2827517"
+    },
+    {
+      "world": "room-4",
+      "seed": 4,
+      "coverage_pct": 84.8,
+      "camera_view_coverage_pct": 48.38255977496484,
+      "path_length_m": 9.364,
+      "collisions": 0,
+      "fell": false,
+      "detector_calls": 77,
+      "loop_stop_reason": "frontier_non_success",
+      "gate_failures": [
+        "exploration ended without reaching deadline: frontier_non_success",
+        "terminal frontier non-success: gt_turn_guard_blocked",
+        "path_length_m 9.364 < 15.0",
+        "recall 0.5 < 0.95",
+        "a ground-truth ladder mapped to zero or multiple registry tags",
+        "ground-truth ladders without a distinct viewpoint revisit: GT-002, GT-003, GT-004"
+      ],
+      "exit": 1,
+      "run": "room4-20261222T022913Z-2830411"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "bag": "bag01",
+    "snapshot_count": 30,
+    "frames_with_detections": 14,
+    "localized_frames": 0,
+    "accepted_sightings": 0
+  },
+  {
+    "bag": "patrol_20261129_051438",
+    "snapshot_count": 66,
+    "frames_with_detections": 41,
+    "localized_frames": 0,
+    "accepted_sightings": 0
+  },
+  {
+    "bag": "ladderWithSticker",
+    "snapshot_count": 17,
+    "frames_with_detections": 10,
+    "localized_frames": 0,
+    "accepted_sightings": 0
+  }
+]

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 678" role="img" aria-labelledby="title description">
+  <title id="title">B2 Ladder Patrol: perception, movement and validation</title>
+  <desc id="description">Simulated RGB, depth, lidar and odometry supply a geometric observer and occupancy map. Registered ladders and the map constrain the frontier planner. Reference geometry can veto but never plan. Recorded bags support a separate no-motion study.</desc>
+  <defs>
+    <marker id="arrow" orient="auto" markerWidth="8" markerHeight="8" refX="7" refY="4"><path fill="#3a6675" d="M0 0 8 4 0 8Z"/></marker>
+    <style>
+      text {font:19px 'DejaVu Sans',sans-serif;fill:#173b50}
+      .head {font-size:25px;font-weight:bold}
+      .node {font-size:21px;font-weight:bold}
+      .invert {fill:#fff}
+      .wire {fill:none;stroke:#3a6675;stroke-width:2.5;marker-end:url(#arrow)}
+      .box {fill:white;stroke:#8cb4bb;stroke-width:1.6}
+    </style>
+  </defs>
+  <rect width="1120" height="678" fill="#f0f7f7" rx="18"/>
+  <text x="32" y="44" class="head">Patrol in a procedural room</text>
+  <text x="1088" y="44" text-anchor="end">Isaac Sim 5.1 + ROS 2</text>
+  <rect class="box" x="32" y="74" width="260" height="259" rx="12"/>
+  <path d="M32 201H292" stroke="#cee1e3" stroke-width="2"/>
+  <rect class="box" x="360" y="74" width="324" height="107" rx="12"/>
+  <rect class="box" x="360" y="226" width="324" height="107" rx="12"/>
+  <rect fill="#006b69" x="752" y="74" width="336" height="107" rx="12"/>
+  <rect fill="#103449" x="752" y="226" width="336" height="107" rx="12"/>
+  <rect fill="#d9ece9" x="32" y="388" width="652" height="112" rx="12"/>
+  <rect fill="#ffebcd" x="752" y="388" width="336" height="112" rx="12"/>
+  <g text-anchor="middle">
+    <text class="node" x="162" y="114">Sensors</text>
+    <text x="162" y="148">RGB + depth</text><text x="162" y="176">Lidar + odometry</text>
+    <text class="node" x="162" y="244">Alignment</text>
+    <text x="162" y="277">Camera intrinsics</text><text x="162" y="306">Time + pose</text>
+    <text class="node" x="522" y="118">Perception</text><text x="522" y="151">OWLv2 boxes + 3D fit</text>
+    <text class="node" x="522" y="270">Sensor map</text><text x="522" y="303">Occupancy + low obstacles</text>
+    <text class="node invert" x="920" y="118">SQLite registry</text><text class="invert" x="920" y="151">Tag, position, footprint</text>
+    <text class="node invert" x="920" y="270">Frontier planner</text><text class="invert" x="920" y="303">Turn checks + recovery</text>
+    <text class="node" x="920" y="424">Simulator veto</text><text x="920" y="454">Block or issue /cmd_vel</text><text x="920" y="482">to the simulated B2</text>
+  </g>
+  <path class="wire" d="M292 126H358"/><path class="wire" d="M292 279H358"/>
+  <path class="wire" d="M684 126H750"/><path class="wire" d="M684 279H750"/>
+  <path class="wire" d="M920 181V224"/><path class="wire" d="M920 333V386"/>
+  <path class="wire" stroke-dasharray="6 5" d="M752 156H717V444H686"/>
+  <path class="wire" stroke-dasharray="6 5" d="M522 333V386"/>
+  <text x="55" y="424" class="node">Offline evaluation against reference geometry</text>
+  <text x="55" y="455">Known cells, extra pins, XY error and revisits.</text>
+  <text x="55" y="482">Reference geometry never selects a route or tag.</text>
+  <path d="M32 528H1088" stroke="#adcbd0" stroke-width="2"/>
+  <text x="32" y="571" class="head">Separate study: recorded ROS bags</text>
+  <text x="1088" y="571" text-anchor="end">No motion commands</text>
+  <text x="32" y="612" class="node">Images</text><text x="220" y="612">Box matching on reviewed frames</text>
+  <text x="32" y="650" class="node">Lidar + poses</text><text x="220" y="650">3D map → heightfield → MuJoCo replay and Isaac USD import</text>
+</svg>

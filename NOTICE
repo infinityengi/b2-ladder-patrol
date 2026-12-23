@@ -1,0 +1,42 @@
+B2 Ladder Patrol
+Copyright 2026 robokit contributors
+Portfolio edition: Om Prakash Sahu (infinityengi)
+
+Apache License, Version 2.0 (LICENSE) applies to original contributions.
+Third-party material remains subject to its own terms. Attribution does
+not grant a right to redistribute external code, assets or recordings.
+
+LicenseRef-SightHound (ctrl-hackathon-2026 SightHound)
+  The upstream repository has no LICENSE file. Parts are reused with the
+  agreement of the team and the owner for this credited, adapted portfolio
+  publication. LicenseRef-SightHound identifies this limited permission,
+  not a general licence for downstream reuse. Ask the original rights
+  holders before redistributing their work.
+  The simulator.B2 adapter was ported to lp_sim/b2.py for Isaac
+  Sim 5.1. DDS was removed, sport requests use lp_locomotion, and measured
+  state passes to a separate ROS bridge. The sport and policy parameters in
+  config/sim.yaml derive from this setup. The venue informed the room layout;
+  ladders, markers and labels were rebuilt as procedural geometry.
+
+ULTRON
+  References: the ROS 2 B2 stack and nesseler Kontrollblatt field mapping
+  and PDF export. The ULTRON dashboard is NOT reused. No upstream ROS
+  workspace or forms dataset is distributed here.
+
+Simulation and perception dependencies (not distributed)
+  Unitree Robotics: B2 robot description, BSD-3-Clause, via robot_lab:
+  https://github.com/fan-ziqi/robot_lab/tree/26acb225aad129e222da7a34ba11f39e29b73e39
+  rl_sar: external B2 walking policy and observation/action conventions:
+  https://github.com/fan-ziqi/rl_sar/tree/376d42c9b128f963ab08579762d5a216a976ce39
+  NVIDIA Isaac Sim 5.1: simulator and runtime assets under NVIDIA's terms.
+  Google OWLv2: open-vocabulary detector used to generate box predictions.
+  Meta SAM 2: optional historical comparison only. No model weights, URDF,
+  meshes, policy binaries, simulator packages or container images are bundled.
+
+Recorded data and replay
+  Public hackathon participants and B2 recording contributors; dataset:
+  https://huggingface.co/datasets/infinity12443/b2-ladder-patrol-rosbags
+  Project annotations, cropped examples, reconstructed views and numerical
+  evaluations are described in DATA_RIGHTS.md and docs/real-data.md.
+  lp_eval/replay.py adapts RoboKit's bp-m3-4 replay_observer.py experiment
+  to accept explicit snapshot paths. See docs/architecture.md for changes.

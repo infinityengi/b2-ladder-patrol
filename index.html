@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>B2 Ladder Patrol · Om Prakash Sahu</title>
+  <meta name="description" content="A Unitree B2 mapping experiment in Isaac Sim, from camera sightings to persistent tags. Watch the replay and check the results against five layouts and real ROS recordings.">
+  <meta name="theme-color" content="#0e2738">
+  <link rel="stylesheet" href="docs/site.css">
+</head>
+<body>
+<a class="skip" href="#demo">Skip to replay</a>
+<header>
+  <nav aria-label="Project">
+    <a class="byline" href="https://github.com/infinityengi">
+      <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+        <path d="M5 36 13 4M26 36 18 4M8 25H23M10 16H21M12 8H19" stroke="currentColor" stroke-width="2.5" fill="none"/>
+        <path d="M35 6v22l-7 7" stroke="#70dfcc" stroke-dasharray="3 3" stroke-width="2" fill="none"/>
+        <circle cx="35" cy="6" r="4" fill="#70dfcc"/>
+      </svg>
+      Om Prakash Sahu
+    </a>
+    <div><a href="#results">Trials</a><a href="#design">Architecture</a><a href="#recordings">Real data</a><a href="#run">Run it</a></div>
+  </nav>
+</header>
+<main>
+  <div class="intro" id="demo">
+    <div class="wrap split">
+      <div>
+        <h1>B2 Ladder Patrol</h1>
+        <p class="lead">Can a robot recognize the same ladder when it comes back?</p>
+        <p>I combined RGB images, depth, lidar and odometry to track ladders across a room. In the best of five simulated layouts, the B2 found all four ladders and left four extra pins.</p>
+        <p class="links"><a href="README.md">Project source</a><a href="docs/submission/b5-results-20261222.md">Experiment log</a></p>
+      </div>
+      <figure>
+        <video id="replay" controls playsinline preload="metadata" poster="media/room4.jpg" src="media/B2-room4.mp4" aria-label="Seed 1: 59-second silent detector replay" aria-describedby="playback">
+          <a href="media/B2-room4.mp4">Download the detector replay</a>
+        </video>
+        <figcaption id="playback">Isaac Sim · 59 s. The arrow follows 198 detector samples at 4 per second. The path, map and pins show the final state throughout.</figcaption>
+        <div class="seek" hidden>
+          <span>Find LAD-001</span>
+          <button data-frame="1">First view</button>
+          <button data-frame="69">Return</button>
+          <button data-frame="119">Third view</button>
+          <button data-frame="199">Results</button>
+        </div>
+      </figure>
+    </div>
+  </div>
+  <section class="wrap split" id="results">
+    <div>
+      <h2>One pass in five layouts</h2>
+      <p>Seed 1 found every reference ladder, but only <strong>half of the predicted pins matched</strong>. The mean position error of 17.71 cm describes those four matches alone. The original test required high recall, not high precision.</p>
+      <p>The map covered 94.14% of reachable cells. The camera saw just 56.82% of the obstacle cells. Mapping a room is not inspecting it.</p>
+      <p class="links"><a href="evidence/seed1-scores.json">Tag matches</a><a href="evidence/room-trials.json">All five records</a></p>
+    </div>
+    <div>
+      <table>
+        <caption>Isaac Sim · Five layouts of room-4</caption>
+        <thead><tr><th scope="col">Seed</th><th scope="col">Mapped</th><th scope="col">Path</th><th scope="col">Outcome</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0</th><td>60.35%</td><td>9.155 m</td><td>No recovery path</td></tr>
+          <tr class="pass"><th scope="row">1</th><td>94.14%</td><td>24.942 m</td><td>Passed</td></tr>
+          <tr><th scope="row">2</th><td>79.50%</td><td>24.960 m</td><td>No recovery path</td></tr>
+          <tr><th scope="row">3</th><td>42.51%</td><td>4.894 m</td><td>Footprint veto</td></tr>
+          <tr><th scope="row">4</th><td>84.80%</td><td>9.364 m</td><td>Turn veto</td></tr>
+        </tbody>
+      </table>
+      <p class="note">No logged falls or footprint collisions. The simulator could veto unsafe motion. Neither a real robot nor a physical inspection was involved.</p>
+    </div>
+  </section>
+  <div class="tint">
+    <section class="wrap split" id="design">
+      <div>
+        <h2>When lidar sees a gap</h2>
+        <p>A beam can pass between ladder legs where a quadruped cannot turn. I added low obstacles from depth and kept the footprint of each registered ladder in the planner.</p>
+        <p>The planner proposes a route from sensor data. Simulator geometry can block the move, but it cannot pick a frontier or identify a ladder.</p>
+        <a href="docs/architecture.md">Follow the code path</a>
+      </div>
+      <figure>
+        <a href="docs/patrol.svg"><img src="docs/patrol.svg" alt="The 3D observer and occupancy grid feed a registry and frontier planner. A separate scorer compares tags with the reference."></a>
+        <figcaption><a href="docs/patrol.svg">Enlarge the architecture diagram</a></figcaption>
+      </figure>
+    </section>
+    <section class="wrap split">
+      <div>
+        <h2>One tag across three viewpoints</h2>
+        <p>As the camera moves, a second ladder comes into the foreground. The registry linked 23 observations and four qualifying revisits to the first ladder, <strong>LAD-001</strong>. Its final position was 5.8 cm from reference GT-004.</p>
+        <p><a href="evidence/ladder-001.json">Inspect the three samples</a></p>
+        <p class="note">The longer edits start with a separate, failed chase-camera run (69.95% mapped). The walkthrough also includes two real hackathon stills.</p>
+        <p class="links"><a href="media/B2-walkthrough.mp4">Walkthrough · 2:03</a><a href="media/B2-short.mp4">Short cut · 29 s</a><a href="docs/index.md">Video descriptions</a></p>
+      </div>
+      <a href="media/ladder-001.png"><img loading="lazy" src="media/ladder-001.png" alt="LAD-001 in samples 1, 69 and 119. Its outline persists behind another ladder."></a>
+    </section>
+  </div>
+  <section class="wrap" id="recordings">
+    <h2>What the recordings showed</h2>
+    <div class="comparison">
+      <article>
+        <h3>What changed after reviewing the boxes?</h3>
+        <p>On 79 frames from two public recordings, OWLv2 Option A matched 135 reviewed boxes and left 42 predictions unmatched. The review started from Option A proposals. These numbers measure agreement with the edited labels, not independent detector accuracy or map locations.</p>
+        <table>
+          <caption>One-to-one box matching at IoU ≥ 0.50</caption>
+          <thead><tr><th scope="col">Profile</th><th scope="col">Matched</th><th scope="col">Recall</th><th scope="col">Precision</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Baseline</th><td>15/146</td><td>10.27%</td><td>100%</td></tr>
+            <tr><th scope="row">Option A</th><td>135/146</td><td>92.47%</td><td>76.27%</td></tr>
+          </tbody>
+        </table>
+        <p class="links"><a href="https://huggingface.co/datasets/infinity12443/b2-ladder-patrol-rosbags">Public ROS bags</a><a href="docs/real-data.md">Study design</a><a href="evidence/real-detection.json">Counts</a></p>
+      </article>
+      <article>
+        <h3>Why the reconstructed room felt smaller</h3>
+        <a href="docs/bag01-heightfield.png"><img loading="lazy" src="docs/bag01-heightfield.png" alt="An Isaac Sim rendering of the reconstructed room. Tall narrow columns fill gaps between surfaces."></a>
+        <p>The heightfield turned openings into solid columns. In a separate MuJoCo study of the recorded path, simulated ranges were about a metre too short at the median. The reconstruction loaded in Isaac but was not used for the five patrol trials.</p>
+        <p class="links"><a href="docs/real-to-sim.md">Real-to-sim study</a><a href="docs/bag01-trajectories.png">Compare trajectories</a></p>
+      </article>
+    </div>
+  </section>
+  <div class="tint">
+    <section class="wrap split" id="run">
+      <div>
+        <h2>Try the CPU rehearsal</h2>
+        <p>Use Python 3.10 or 3.12 and Make from the source checkout. No robot, GPU, recordings or weights needed.</p>
+        <a href="README.md">Open the project README</a>
+      </div>
+      <div>
+        <pre><code>python3 -m venv ../b2-env
+. ../b2-env/bin/activate
+python -m pip install -e '.[dev]'
+make verify
+make demo</code></pre>
+        <p class="note">Four of five modeled layouts pass. Seed 3 misses coverage. This tests planning, not live detector timing or gait. <a href="docs/limitations.md">Limits and next experiments</a></p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="wrap">
+  <span>Om Prakash Sahu · B2 Ladder Patrol</span>
+  <div class="links"><a href="media/B2-room4.mp4">Replay file</a><a href="NOTICE">Credits</a><a href="DATA_RIGHTS.md">Data rights</a><a href="LICENSE">License</a></div>
+</footer>
+<script>
+  const player = document.getElementById("replay");
+  const seek = document.querySelector(".seek");
+  seek.hidden = false;
+  seek.addEventListener("click", event => {
+    const frame = event.target.dataset.frame;
+    if (!frame) return;
+    player.pause();
+    player.currentTime = (Number(frame) - 1) / 4;
+  });
+</script>
+</body>
+</html>

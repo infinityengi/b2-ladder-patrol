@@ -1,0 +1,17 @@
+{
+  "dataset": "infinity12443/b2-ladder-patrol-rosbags",
+  "revision": "a02a06e5b6bf7bd4ef4bad91abd7cb9eb8a80c28",
+  "iou_threshold": 0.5,
+  "public_subset": {
+    "frames": {"all_20261128_214907": 44, "bag01": 35},
+    "annotated": 146,
+    "baseline": {"matched": 15, "predicted": 15},
+    "option_a": {"matched": 135, "predicted": 177}
+  },
+  "full_study_report_only": {
+    "frames": {"all_20261128_214907": 44, "bag01": 35, "patrol_20261129_051438": 71},
+    "annotated": 271,
+    "baseline": {"matched": 25, "predicted": 25},
+    "option_a": {"matched": 254, "predicted": 314}
+  }
+}

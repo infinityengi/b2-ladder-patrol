@@ -1,0 +1,66 @@
+{
+  "run": "room1-20261222T020435Z-2815118",
+  "reference_match": "GT-004",
+  "registry": {
+    "tag": "LAD-001",
+    "pose": {
+      "x": -3.4586039421161185,
+      "y": -1.6562548359604616,
+      "yaw": 2.003601157029688,
+      "z": 0.9465335524606089
+    },
+    "observations": 23,
+    "revisit_count": 4,
+    "pin_status": "cross_view_candidate_unverified_top"
+  },
+  "samples": [
+    {
+      "frame": 1,
+      "tag": "LAD-001",
+      "viewpoint": [
+        -2.663677731641323,
+        1.8321628322745382
+      ],
+      "box_xyxy": [
+        694.4615478515625,
+        126.80406188964844,
+        899.8145751953125,
+        519.3334350585938
+      ],
+      "revisit_count": 0,
+      "pin_status": "provisional_no_cross_view_support"
+    },
+    {
+      "frame": 69,
+      "tag": "LAD-001",
+      "viewpoint": [
+        -3.166469825302429,
+        1.0131810494467197
+      ],
+      "box_xyxy": [
+        545.1958618164062,
+        46.09800338745117,
+        800.23291015625,
+        611.7955322265625
+      ],
+      "revisit_count": 1,
+      "pin_status": "cross_view_candidate_unverified_top"
+    },
+    {
+      "frame": 119,
+      "tag": "LAD-001",
+      "viewpoint": [
+        0.4336321613697316,
+        -0.19797985236167276
+      ],
+      "box_xyxy": [
+        179.3871307373047,
+        154.76942443847656,
+        392.3272705078125,
+        513.63818359375
+      ],
+      "revisit_count": 4,
+      "pin_status": "cross_view_candidate_unverified_top"
+    }
+  ]
+}

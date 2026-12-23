@@ -1,0 +1,76 @@
+{
+  "before": [
+    {
+      "seed": 0,
+      "path_m": 19.144774173747173,
+      "coverage_pct": 87.61,
+      "footprint_contacts": 0,
+      "passes": false
+    },
+    {
+      "seed": 1,
+      "path_m": 34.36464220044872,
+      "coverage_pct": 84.08,
+      "footprint_contacts": 0,
+      "passes": true
+    },
+    {
+      "seed": 2,
+      "path_m": 37.634484221823755,
+      "coverage_pct": 95.78,
+      "footprint_contacts": 0,
+      "passes": false
+    },
+    {
+      "seed": 3,
+      "path_m": 3.8999718913271955,
+      "coverage_pct": 48.69,
+      "footprint_contacts": 0,
+      "passes": false
+    },
+    {
+      "seed": 4,
+      "path_m": 5.354981023589305,
+      "coverage_pct": 80.88,
+      "footprint_contacts": 0,
+      "passes": false
+    }
+  ],
+  "after": [
+    {
+      "seed": 0,
+      "path_m": 68.97410399028144,
+      "coverage_pct": 100.0,
+      "footprint_contacts": 0,
+      "passes": true
+    },
+    {
+      "seed": 1,
+      "path_m": 33.45968766521185,
+      "coverage_pct": 87.03,
+      "footprint_contacts": 0,
+      "passes": true
+    },
+    {
+      "seed": 2,
+      "path_m": 67.60922616778181,
+      "coverage_pct": 98.84,
+      "footprint_contacts": 0,
+      "passes": true
+    },
+    {
+      "seed": 3,
+      "path_m": 18.94972084852529,
+      "coverage_pct": 67.06,
+      "footprint_contacts": 0,
+      "passes": false
+    },
+    {
+      "seed": 4,
+      "path_m": 49.039343109551844,
+      "coverage_pct": 99.37,
+      "footprint_contacts": 0,
+      "passes": true
+    }
+  ]
+}

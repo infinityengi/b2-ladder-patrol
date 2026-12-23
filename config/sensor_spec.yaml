@@ -1,0 +1,78 @@
+# B2 ladder patrol sensor spec (LL-006). Every number: value, provenance, uncertainty, source.
+# provenance: measured | cad | estimated | unverified; uncertainty may be null only when unverified.
+schema: lp.sensor_spec/v1
+bag: b2/bags/ladderWithSticker
+bag_read_method: read-only sqlite (db3) + rosbags.typesys deserialization; vendored rosbags reader import fails (lz4/zstd native modules missing), see docs/sensor-spec.md
+rgb:
+  frame: camera_color_optical_frame
+  bag_frame_id: head_color_optical_frame
+  width: {value: 1280, provenance: measured, uncertainty: 0, source: "b2/bags/ladderWithSticker:/camera_depth/head/color/camera_info"}
+  height: {value: 720, provenance: measured, uncertainty: 0, source: "b2/bags/ladderWithSticker:/camera_depth/head/color/camera_info"}
+  rate_hz: {value: 30.04, provenance: measured, uncertainty: 0.06, source: "b2/bags/ladderWithSticker:/camera_depth/head/color/camera_info", note: "message count over 18.36 s bag duration"}
+  distortion_model: plumb_bob
+  fx: {value: 645.5665283203125, provenance: unverified, uncertainty: null, source: "b2/bags/ladderWithSticker:/camera_depth/head/color/camera_info", note: "reported by the camera driver (factory calibration); no uncertainty published; not re-calibrated"}
+  cx: {value: 643.4974365234375, provenance: unverified, uncertainty: null, source: "b2/bags/ladderWithSticker:/camera_depth/head/color/camera_info", note: "reported by the camera driver (factory calibration); no uncertainty published; not re-calibrated"}
+  fy: {value: 644.8285522460938, provenance: unverified, uncertainty: null, source: "b2/bags/ladderWithSticker:/camera_depth/head/color/camera_info", note: "reported by the camera driver (factory calibration); no uncertainty published; not re-calibrated"}
+  cy: {value: 361.95703125, provenance: unverified, uncertainty: null, source: "b2/bags/ladderWithSticker:/camera_depth/head/color/camera_info", note: "reported by the camera driver (factory calibration); no uncertainty published; not re-calibrated"}
+  d0: {value: -0.05436819791793823, provenance: unverified, uncertainty: null, source: "b2/bags/ladderWithSticker:/camera_depth/head/color/camera_info", note: "reported by the camera driver (factory calibration); no uncertainty published; not re-calibrated"}
+  d1: {value: 0.06551897525787354, provenance: unverified, uncertainty: null, source: "b2/bags/ladderWithSticker:/camera_depth/head/color/camera_info", note: "reported by the camera driver (factory calibration); no uncertainty published; not re-calibrated"}
+  d2: {value: -0.0007651286432519555, provenance: unverified, uncertainty: null, source: "b2/bags/ladderWithSticker:/camera_depth/head/color/camera_info", note: "reported by the camera driver (factory calibration); no uncertainty published; not re-calibrated"}
+  d3: {value: 8.291317499242723e-05, provenance: unverified, uncertainty: null, source: "b2/bags/ladderWithSticker:/camera_depth/head/color/camera_info", note: "reported by the camera driver (factory calibration); no uncertainty published; not re-calibrated"}
+  d4: {value: -0.02151908352971077, provenance: unverified, uncertainty: null, source: "b2/bags/ladderWithSticker:/camera_depth/head/color/camera_info", note: "reported by the camera driver (factory calibration); no uncertainty published; not re-calibrated"}
+depth:
+  frame: camera_depth_optical_frame
+  bag_frame_id: head_depth_optical_frame
+  width: {value: 848, provenance: measured, uncertainty: 0, source: "b2/bags/ladderWithSticker:/camera_depth/head/depth/camera_info"}
+  height: {value: 480, provenance: measured, uncertainty: 0, source: "b2/bags/ladderWithSticker:/camera_depth/head/depth/camera_info"}
+  rate_hz: {value: 30.0, provenance: measured, uncertainty: 0.06, source: "b2/bags/ladderWithSticker:/camera_depth/head/depth/camera_info", note: "message count over 18.36 s bag duration"}
+  distortion_model: plumb_bob
+  fx: {value: 431.0545349121094, provenance: unverified, uncertainty: null, source: "b2/bags/ladderWithSticker:/camera_depth/head/depth/camera_info", note: "reported by the camera driver (factory calibration); no uncertainty published; not re-calibrated"}
+  cx: {value: 425.9320983886719, provenance: unverified, uncertainty: null, source: "b2/bags/ladderWithSticker:/camera_depth/head/depth/camera_info", note: "reported by the camera driver (factory calibration); no uncertainty published; not re-calibrated"}
+  fy: {value: 431.0545349121094, provenance: unverified, uncertainty: null, source: "b2/bags/ladderWithSticker:/camera_depth/head/depth/camera_info", note: "reported by the camera driver (factory calibration); no uncertainty published; not re-calibrated"}
+  cy: {value: 241.04307556152344, provenance: unverified, uncertainty: null, source: "b2/bags/ladderWithSticker:/camera_depth/head/depth/camera_info", note: "reported by the camera driver (factory calibration); no uncertainty published; not re-calibrated"}
+  d0: {value: 0, provenance: unverified, uncertainty: null, source: "b2/bags/ladderWithSticker:/camera_depth/head/depth/camera_info", note: "reported by the camera driver (factory calibration); no uncertainty published; not re-calibrated"}
+  d1: {value: 0, provenance: unverified, uncertainty: null, source: "b2/bags/ladderWithSticker:/camera_depth/head/depth/camera_info", note: "reported by the camera driver (factory calibration); no uncertainty published; not re-calibrated"}
+  d2: {value: 0, provenance: unverified, uncertainty: null, source: "b2/bags/ladderWithSticker:/camera_depth/head/depth/camera_info", note: "reported by the camera driver (factory calibration); no uncertainty published; not re-calibrated"}
+  d3: {value: 0, provenance: unverified, uncertainty: null, source: "b2/bags/ladderWithSticker:/camera_depth/head/depth/camera_info", note: "reported by the camera driver (factory calibration); no uncertainty published; not re-calibrated"}
+  d4: {value: 0, provenance: unverified, uncertainty: null, source: "b2/bags/ladderWithSticker:/camera_depth/head/depth/camera_info", note: "reported by the camera driver (factory calibration); no uncertainty published; not re-calibrated"}
+  registered_to_rgb: false   # LL-007: depth is unregistered; fusion refused unless a calibration record says otherwise
+  depth_to_color:
+    rotation: "see robots/b2/calibration-estimate.yaml (column-major array, not copied here)"
+    t_x_m: {value: -0.05912939, provenance: estimated, uncertainty: 0.005, source: "robots/b2/calibration-estimate.yaml:depth_to_color.translation_m", note: "recorded camera-driver extrinsic; registers better than identity in held-out test; 0.005 m uncertainty is a placeholder bound, not measured"}
+    t_y_m: {value: 8.491e-05, provenance: estimated, uncertainty: 0.005, source: "robots/b2/calibration-estimate.yaml:depth_to_color.translation_m", note: "recorded camera-driver extrinsic; registers better than identity in held-out test; 0.005 m uncertainty is a placeholder bound, not measured"}
+    t_z_m: {value: 0.00046115, provenance: estimated, uncertainty: 0.005, source: "robots/b2/calibration-estimate.yaml:depth_to_color.translation_m", note: "recorded camera-driver extrinsic; registers better than identity in held-out test; 0.005 m uncertainty is a placeholder bound, not measured"}
+lidar_3d:
+  frame: lidar_link
+  bag_frame_id: lidar_link
+  rate_hz: {value: 10, provenance: measured, uncertainty: 0.06, source: "b2/bags/ladderWithSticker:/scan_cloud", note: "167 clouds / 18.36 s"}
+  points_per_cloud: {value: 37078, provenance: measured, uncertainty: 0, source: "b2/bags/ladderWithSticker:/scan_cloud", note: "first cloud, width x height; count varies per sweep"}
+  point_fields:
+    - {name: x, datatype: 7, offset: 0}
+    - {name: y, datatype: 7, offset: 4}
+    - {name: z, datatype: 7, offset: 8}
+    - {name: intensity, datatype: 7, offset: 12}
+    - {name: ring, datatype: 4, offset: 16}
+    - {name: timestamp, datatype: 8, offset: 18}
+  point_step: {value: 26, provenance: measured, uncertainty: 0, source: "b2/bags/ladderWithSticker:/scan_cloud"}
+imu:
+  frame: imu_link
+  bag_frame_id: imu_link
+  rate_hz: {value: 100.06, provenance: measured, uncertainty: 0.06, source: "b2/bags/ladderWithSticker:/imu/angular_velocity", note: "also /imu/data 100.4 Hz"}
+mounts:
+  base_link_to_camera:
+    forward_m: {value: 0.39079, provenance: cad, uncertainty: 0.05, source: "robots/b2/calibration-estimate.yaml:base_to_camera.candidates.cad_forward_m", note: "owner unsure; not tape-measured; 0.05 m is a stated planning bound, data cannot confirm it"}
+    real_yaml_forward_m: {value: 0.45, provenance: unverified, uncertainty: null, source: "robots/b2/calibration-estimate.yaml:base_to_camera.candidates.real_yaml_xyz_m", note: "assumed in real.yaml (TO_VERIFY)"}
+    real_yaml_up_m: {value: 0.13, provenance: unverified, uncertainty: null, source: "robots/b2/calibration-estimate.yaml:base_to_camera.candidates.real_yaml_xyz_m", note: "assumed in real.yaml (TO_VERIFY)"}
+    real_yaml_pitch_rad: {value: -0.2219, provenance: unverified, uncertainty: null, source: "robots/b2/calibration-estimate.yaml:base_to_camera.candidates.real_yaml_pitch_rad", note: "assumed; data prefer a camera roughly level with the lidar"}
+  base_link_to_lidar:
+    z_m: {value: 0.1785, provenance: cad, uncertainty: 0.05, source: "robots/b2/calibration-estimate.yaml:lidar_mount_candidates_note", note: "CAD value scores slightly better than real.yaml 0.10 on three bags; not measured"}
+    real_yaml_z_m: {value: 0.1, provenance: unverified, uncertainty: null, source: "robots/b2/calibration-estimate.yaml:lidar_mount_candidates_note", note: "assumed in real.yaml"}
+  base_link_to_imu:
+    translation_m: {value: [0.0, 0.0, 0.0], provenance: unverified, uncertainty: null, source: "none", note: "no source in repo; placeholder, do not use for state estimation"}
+  camera_to_lidar:
+    pitch_deg_min: {value: -3.7, provenance: estimated, uncertainty: 1.2, source: "robots/b2/calibration-estimate.yaml:camera_to_lidar.rotation_deg_camera_in_lidar_axes.pitch", note: "range of refinements from different starts; uncertainty is half the range"}
+    pitch_deg_max: {value: -1.4, provenance: estimated, uncertainty: 1.2, source: "robots/b2/calibration-estimate.yaml:camera_to_lidar.rotation_deg_camera_in_lidar_axes.pitch", note: "range end"}
+    yaw_deg_min: {value: 0.9, provenance: estimated, uncertainty: 0.6, source: "robots/b2/calibration-estimate.yaml:camera_to_lidar.rotation_deg_camera_in_lidar_axes.yaw", note: "range end"}
+    yaw_deg_max: {value: 2.1, provenance: estimated, uncertainty: 0.6, source: "robots/b2/calibration-estimate.yaml:camera_to_lidar.rotation_deg_camera_in_lidar_axes.yaw", note: "range end"}
+    roll_abs_max_deg: {value: 0.7, provenance: estimated, uncertainty: 0.7, source: "robots/b2/calibration-estimate.yaml:camera_to_lidar.rotation_deg_camera_in_lidar_axes.roll_abs_max"}
+    translation_m: {value: unobservable, provenance: unverified, uncertainty: null, source: "robots/b2/calibration-estimate.yaml:camera_to_lidar.translation", note: "refinements differ by up to 0.12 m"}

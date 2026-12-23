@@ -1,0 +1,38 @@
+{
+  "gt_count": 4,
+  "gt_tag_sets": {
+    "GT-001": [
+      "LAD-005"
+    ],
+    "GT-002": [
+      "LAD-001"
+    ],
+    "GT-003": [
+      "LAD-003"
+    ],
+    "GT-004": []
+  },
+  "matched": 2,
+  "pin_error_gate": true,
+  "pin_error_m": 0.22158644847946063,
+  "pin_error_max_m": 0.28143565553378064,
+  "prediction_count": 3,
+  "recall": 0.5,
+  "recall_gate": false,
+  "reid_consistent": false,
+  "reid_gate": false,
+  "revisit_counts": {
+    "GT-001": 2,
+    "GT-002": 0,
+    "GT-003": 0,
+    "GT-004": 0
+  },
+  "revisit_gaps": [
+    "GT-002",
+    "GT-003",
+    "GT-004"
+  ],
+  "seed": 4,
+  "unmatched_predictions": 1,
+  "world": "room-4"
+}

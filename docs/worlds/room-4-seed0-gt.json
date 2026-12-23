@@ -1,0 +1,482 @@
+{
+  "config_hash": "3a52a1a8b8f249c6",
+  "distractors": [
+    {
+      "class": "pallet",
+      "footprint": [
+        [
+          -1.8322,
+          1.683
+        ],
+        [
+          -0.667,
+          1.3962
+        ],
+        [
+          -0.4758,
+          2.173
+        ],
+        [
+          -1.641,
+          2.4598
+        ]
+      ],
+      "height_m": 0.15,
+      "id": "DS-001",
+      "is_ladder": false,
+      "ladder_like": false,
+      "pose": {
+        "x": -1.154,
+        "y": 1.928,
+        "yaw": -0.2413,
+        "z": 0.0
+      }
+    },
+    {
+      "class": "crate",
+      "footprint": [
+        [
+          4.1892,
+          1.0137
+        ],
+        [
+          4.5333,
+          0.1282
+        ],
+        [
+          5.4188,
+          0.4723
+        ],
+        [
+          5.0747,
+          1.3578
+        ]
+      ],
+      "height_m": 0.5,
+      "id": "DS-002",
+      "is_ladder": false,
+      "ladder_like": false,
+      "pose": {
+        "x": 4.804,
+        "y": 0.743,
+        "yaw": -1.2001,
+        "z": 0.0
+      }
+    },
+    {
+      "class": "barrel",
+      "footprint": [
+        [
+          -4.0084,
+          2.9016
+        ],
+        [
+          -4.5736,
+          2.7716
+        ],
+        [
+          -4.4436,
+          2.2064
+        ],
+        [
+          -3.8784,
+          2.3364
+        ]
+      ],
+      "height_m": 0.9,
+      "id": "DS-003",
+      "is_ladder": false,
+      "ladder_like": false,
+      "pose": {
+        "x": -4.226,
+        "y": 2.554,
+        "yaw": -2.9156,
+        "z": 0.0
+      }
+    },
+    {
+      "class": "barrel",
+      "footprint": [
+        [
+          -5.0387,
+          -2.8802
+        ],
+        [
+          -5.1108,
+          -3.4557
+        ],
+        [
+          -4.5353,
+          -3.5278
+        ],
+        [
+          -4.4632,
+          -2.9523
+        ]
+      ],
+      "height_m": 0.9,
+      "id": "DS-004",
+      "is_ladder": false,
+      "ladder_like": false,
+      "pose": {
+        "x": -4.787,
+        "y": -3.204,
+        "yaw": -1.6954,
+        "z": 0.0
+      }
+    },
+    {
+      "class": "cone",
+      "footprint": [
+        [
+          -3.4625,
+          -2.2218
+        ],
+        [
+          -3.2162,
+          -2.0505
+        ],
+        [
+          -3.3875,
+          -1.8042
+        ],
+        [
+          -3.6338,
+          -1.9755
+        ]
+      ],
+      "height_m": 0.7,
+      "id": "DS-005",
+      "is_ladder": false,
+      "ladder_like": false,
+      "pose": {
+        "x": -3.425,
+        "y": -2.013,
+        "yaw": 0.6077,
+        "z": 0.0
+      }
+    },
+    {
+      "class": "shelf_rack",
+      "footprint": [
+        [
+          -4.1042,
+          -3.792
+        ],
+        [
+          -3.5464,
+          -3.8411
+        ],
+        [
+          -3.4358,
+          -2.586
+        ],
+        [
+          -3.9936,
+          -2.5369
+        ]
+      ],
+      "height_m": 2.0,
+      "id": "DS-006",
+      "is_ladder": false,
+      "ladder_like": true,
+      "pose": {
+        "x": -3.77,
+        "y": -3.189,
+        "yaw": -0.0879,
+        "z": 0.0
+      }
+    },
+    {
+      "class": "leaning_plank",
+      "footprint": [
+        [
+          -0.4264,
+          2.5552
+        ],
+        [
+          -1.2644,
+          3.8409
+        ],
+        [
+          -1.5157,
+          3.6771
+        ],
+        [
+          -0.6778,
+          2.3914
+        ]
+      ],
+      "height_m": 2.62,
+      "id": "DS-007",
+      "is_ladder": false,
+      "ladder_like": true,
+      "pose": {
+        "x": -0.634,
+        "y": 2.599,
+        "yaw": 2.1484,
+        "z": 0.0
+      }
+    },
+    {
+      "class": "scaffold_frame",
+      "footprint": [
+        [
+          3.047,
+          -3.8352
+        ],
+        [
+          3.347,
+          -3.8348
+        ],
+        [
+          3.345,
+          -2.5348
+        ],
+        [
+          3.045,
+          -2.5352
+        ]
+      ],
+      "height_m": 1.92,
+      "id": "DS-008",
+      "is_ladder": false,
+      "ladder_like": true,
+      "pose": {
+        "x": 3.196,
+        "y": -3.185,
+        "yaw": 0.0016,
+        "z": 0.0
+      }
+    }
+  ],
+  "git_sha": "c163316",
+  "ladders": [
+    {
+      "defects": [],
+      "expected_verdict": "PASS",
+      "footprint": [
+        [
+          1.9602,
+          1.3122
+        ],
+        [
+          1.3587,
+          2.2361
+        ],
+        [
+          0.8298,
+          1.8918
+        ],
+        [
+          1.4313,
+          0.9679
+        ]
+      ],
+      "gt_id": "GT-001",
+      "height_m": 1.89,
+      "is_ladder": true,
+      "label": {
+        "inspection_id": "PS-673785",
+        "last_check": "2026-06-29",
+        "max_load_kg": 100,
+        "next_due": "2027-06-29",
+        "qr_payload": "PS1;id=PS-673785;last=2026-06-29;due=2027-06-29;max=100;std=DIN EN 131",
+        "standard": "DIN EN 131"
+      },
+      "params": {
+        "foot_spread_m": 0.942,
+        "rung_count": 6
+      },
+      "pose": {
+        "x": 1.395,
+        "y": 1.602,
+        "yaw": 2.1479,
+        "z": 0.0
+      },
+      "type": "platform",
+      "width_m": 0.471
+    },
+    {
+      "defects": [],
+      "expected_verdict": "PASS",
+      "footprint": [
+        [
+          0.978,
+          -2.3536
+        ],
+        [
+          0.9701,
+          -3.4211
+        ],
+        [
+          1.676,
+          -3.4264
+        ],
+        [
+          1.6839,
+          -2.3589
+        ]
+      ],
+      "gt_id": "GT-002",
+      "height_m": 1.82,
+      "is_ladder": true,
+      "label": {
+        "inspection_id": "PS-699207",
+        "last_check": "2026-07-17",
+        "max_load_kg": 150,
+        "next_due": "2027-07-17",
+        "qr_payload": "PS1;id=PS-699207;last=2026-07-17;due=2027-07-17;max=150;std=DIN EN 131",
+        "standard": "DIN EN 131"
+      },
+      "params": {
+        "foot_spread_m": 0.908,
+        "rung_count": 6
+      },
+      "pose": {
+        "x": 1.327,
+        "y": -2.89,
+        "yaw": -1.5782,
+        "z": 0.0
+      },
+      "type": "a_frame",
+      "width_m": 0.546
+    },
+    {
+      "defects": [
+        {
+          "kind": "no_label",
+          "params": {}
+        }
+      ],
+      "expected_verdict": "FAIL",
+      "footprint": [
+        [
+          -3.2368,
+          0.1679
+        ],
+        [
+          -3.5365,
+          1.321
+        ],
+        [
+          -4.8915,
+          0.9688
+        ],
+        [
+          -4.5918,
+          -0.1843
+        ]
+      ],
+      "gt_id": "GT-003",
+      "height_m": 3.06,
+      "is_ladder": true,
+      "label": null,
+      "params": {
+        "foot_offset_m": 0.941,
+        "lean_angle_deg": 72.9,
+        "length_m": 3.202,
+        "rung_count": 10
+      },
+      "pose": {
+        "x": -3.952,
+        "y": 0.137,
+        "yaw": 1.8251,
+        "z": 0.0
+      },
+      "type": "extension",
+      "width_m": 0.517
+    },
+    {
+      "defects": [
+        {
+          "kind": "label_expired",
+          "params": {
+            "next_due": "2026-09-08"
+          }
+        }
+      ],
+      "expected_verdict": "FAIL",
+      "footprint": [
+        [
+          -1.6131,
+          -2.2553
+        ],
+        [
+          -0.1473,
+          -1.4464
+        ],
+        [
+          -0.8237,
+          -0.2206
+        ],
+        [
+          -2.2896,
+          -1.0296
+        ]
+      ],
+      "gt_id": "GT-004",
+      "height_m": 3.49,
+      "is_ladder": true,
+      "label": {
+        "inspection_id": "PS-683624",
+        "last_check": "2025-09-08",
+        "max_load_kg": 150,
+        "next_due": "2026-09-08",
+        "qr_payload": "PS1;id=PS-683624;last=2025-09-08;due=2026-09-08;max=150;std=DIN EN 131",
+        "standard": "DIN EN 131"
+      },
+      "params": {
+        "foot_offset_m": 1.424,
+        "lean_angle_deg": 67.8,
+        "length_m": 3.769,
+        "rung_count": 12
+      },
+      "pose": {
+        "x": -1.82,
+        "y": -1.57,
+        "yaw": 0.5043,
+        "z": 0.0
+      },
+      "type": "leaning",
+      "width_m": 0.52
+    }
+  ],
+  "robot_spawn": {
+    "clear_radius_m": 0.7,
+    "x": 4.604,
+    "y": -1.185,
+    "yaw": -2.2356,
+    "z": 0.55
+  },
+  "schema": "lp.gt/v1",
+  "seed": 0,
+  "size": [
+    12.0,
+    9.0
+  ],
+  "world": "room-4",
+  "zones": [
+    {
+      "name": "room",
+      "polygon": [
+        [
+          -6.0,
+          -4.5
+        ],
+        [
+          6.0,
+          -4.5
+        ],
+        [
+          6.0,
+          4.5
+        ],
+        [
+          -6.0,
+          4.5
+        ]
+      ]
+    }
+  ]
+}

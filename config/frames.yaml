@@ -1,0 +1,10 @@
+# Static TF graph of the B2 ladder-patrol stack (LL-019): one authority per transform.
+# Values of the transforms live in sensor_spec.yaml (mounts); this file says who publishes them.
+schema: lp.frames/v1
+root: base_link
+publishers:
+  - {node: robot_state_publisher, parent: base_link, child: imu_link}
+  - {node: robot_state_publisher, parent: base_link, child: lidar_link}
+  - {node: robot_state_publisher, parent: base_link, child: camera_link}
+  - {node: robot_state_publisher, parent: camera_link, child: camera_color_optical_frame}
+  - {node: robot_state_publisher, parent: camera_link, child: camera_depth_optical_frame}
